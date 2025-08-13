@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Formulario de Citas</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Arial, sans-serif;
+    background: linear-gradient(-45deg, #530003, #000333, #000000, rgb(94, 3, 0));
+    background-size: 400% 400%;
+    animation: gradientBG 10s ease infinite;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+  }
+  @keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+  }
+
+  .book-form {
+    display: flex;
+    box-shadow: 0 12px 40px 0 rgba(60,60,90,0.25), 0 1.5px 0 #fff inset;
+    border-radius: 18px;
+    background: none;
+    position: relative;
+    max-width: 700px;
+    width: 98vw;
+    min-width: 0;
+    animation: slideIn 0.8s ease-out;
+    overflow: visible;
+  }
+  @keyframes slideIn {
+    from {transform: translateY(-40px); opacity: 0;}
+    to {transform: translateY(0); opacity: 1;}
+  }
+
+  .book-form .page {
+    background: rgba(0, 0, 0, 0.267);
+    width: 50%;
+    padding: 32px 28px 28px 28px;
+    border-radius: 18px 0 0 18px;
+    box-shadow: 6px 0 18px -8px #0002 inset;
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .book-form .page.right {
+    border-radius: 0 18px 18px 0;
+    box-shadow: -6px 0 18px -8px #0002 inset;
+    border-left: 1.5px dashed #e6e6e6;
+    z-index: 1;
+  }
+
+  .book-form .corner-fold {
+    position: absolute;
+    bottom: 0;
+    right: 0;
+    width: 48px;
+    height: 48px;
+    background: linear-gradient(135deg, #e6e6e6 60%, #fff 100%);
+    border-radius: 0 0 18px 0;
+    box-shadow: -4px 4px 12px #0002;
+    z-index: 3;
+    clip-path: polygon(100% 0, 0 100%, 100% 100%);
+  }
+
+  .book-form h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 18px;
+    letter-spacing: 1px;
+    font-size: 1.3rem;
+    font-weight: 700;
+    text-shadow: 0 1px 6px #fffffffa, 0 1px 0 #fff;
+  }
+
+  .book-form label {
+    display: block;
+    margin-top: 10px;
+    color: #ffffff;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    font-size: 0.97rem;
+    text-shadow: 0 1px 0 #fff;
+  }
+
+  .book-form input, 
+  .book-form select, 
+  .book-form textarea {
+    width: 100%;
+    padding: 8px 10px;
+    margin-top: 5px;
+    border-radius: 8px;
+    border: 1px solid #e6e6e6;
+    background: #f7fafd;
+    box-shadow: 0 1.5px 6px rgba(106,17,203,0.06), 0 1px 0 #fff inset;
+    font-size: 0.98rem;
+    color: #222;
+    transition: box-shadow 0.2s, border 0.2s, background 0.2s;
+    outline: none;
+    margin-bottom: 2px;
+  }
+
+  .book-form input:focus, 
+  .book-form select:focus, 
+  .book-form textarea:focus {
+    box-shadow: 0 0 8px #a1c4fd, 0 1.5px 6px rgba(106,17,203,0.08);
+    border: 1.5px solid #2575fc;
+    background: #f0f6ff;
+  }
+
+  .book-form button {
+    width: 100%;
+    padding: 10px;
+    margin-top: 16px;
+    background: linear-gradient(90deg, #0f0044 0%, #7c0000 100%);
+    border: none;
+    border-radius: 8px;
+    color: white;
+    font-size: 1.05rem;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 2px 12px #a1c4fd44, 0 1.5px 0 #fff inset;
+    transition: background 0.3s, transform 0.15s, box-shadow 0.15s;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 6px #2575fc55;
+  }
+
+  .book-form button:hover {
+    background: linear-gradient(90deg, #2575fc 0%, #6a11cb 100%);
+    transform: translateY(-2px) scale(1.03);
+    box-shadow: 0 6px 20px #6a11cb33, 0 1.5px 0 #fff inset;
+  }
+
+  /* Responsive */
+  @media (max-width: 800px) {
+    .book-form {
+      flex-direction: column;
+      max-width: 98vw;
+      min-width: 0;
+      border-radius: 14px;
+    }
+    .book-form .page,
+    .book-form .page.right {
+      width: 100%;
+      border-radius: 14px 14px 0 0;
+      box-shadow: none;
+      border-left: none;
+      border-top: 1.5px dashed #e6e6e6;
+      padding: 24px 6vw 18px 6vw;
+    }
+    .book-form .page.right {
+      border-radius: 0 0 14px 14px;
+      border-top: none;
+    }
+    .book-form .corner-fold {
+      display: none;
+    }
+  }
+  @media (max-width: 500px) {
+    .book-form .page,
+    .book-form .page.right {
+      padding: 14px 3vw 14px 3vw;
+      border-radius: 8px;
+    }
+    .book-form h2 {
+      font-size: 1.05rem;
+    }
+    .book-form label {
+      font-size: 0.93rem;
+    }
+    .book-form input,
+    .book-form select,
+    .book-form textarea {
+      font-size: 0.97rem;
+      padding: 7px 8px;
+    }
+    .book-form button {
+      font-size: 0.97rem;
+      padding: 9px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="book-form">
+  <div class="page">
+    <h2>AGENDAR CITA</h2>
+    <form>
+      <label>Nombre del paciente:</label>
+      <input type="text" name="nombre" required>
+
+      <label>Correo Electrónico:</label>
+      <input type="email" name="correo" required>
+
+      <label>Hospital:</label>
+      <select name="hospital" required>
+        <option value="">Seleccione un hospital</option>
+        <option value="viera">Hospital Viera</option>
+        <option value="escuela">Hospital Escuela</option>
+        <option value="san-felipe">Hospital San Felipe</option>
+        <option value="ihss">IHSS</option>
+      </select>
+
+      <label>Fecha:</label>
+      <input type="date" name="fecha" required>
+
+      <label>Hora:</label>
+      <input type="time" name="hora" required>
+
+      <label>Especialidad:</label>
+      <select name="especialidad" required>
+        <option value="">Seleccione una especialidad</option>
+        <option value="medicina-general">Medicina General</option>
+        <option value="pediatria">Pediatría</option>
+        <option value="ginecologia">Ginecología</option>
+        <option value="ihss">Nefrologia</option>
+         <option value="ihss">Medicina Interna</option>
+          <option value="ihss">Oftalmologia</option>
+           <option value="ihss">Oncologia</option>
+            <option value="ihss">Traumatologia</option>
+      </select>
+      <!-- ...existing code... -->
+<button type="button" id="guardar-cita">Guardar Cita</button>
+<!-- ...existing code... -->
+
+<script>
+  document.getElementById('guardar-cita').onclick = function() {
+    // Obtén el formulario y todos los campos requeridos
+    const form = this.closest('form');
+    const campos = form.querySelectorAll('[required]');
+    let completo = true;
+    campos.forEach(campo => {
+      if (!campo.value.trim()) completo = false;
+    });
+    if (completo) {
+      window.location.href = "index.html";
+    } else {
+      window.location.href = "error.html";
+    }
+  };
+</script>
+    </form>
+  </div>
+  <div class="page right">
+    <!-- Puedes poner información, instrucciones, o dejarlo vacío para el efecto de "libro abierto" -->
+    <div style="height:100%;display:flex;flex-direction:column;justify-content:center;align-items:center;opacity:0.7;">
+      <img src="https://cdn-icons-png.flaticon.com/512/2921/2921222.png" alt="Cita médica" style="width:90px;margin-bottom:18px;opacity:0.7;">
+      <div style="color:#ffffff;text-align:center;font-size:1.05rem;">
+        <b>¡Bienvenido!</b><br>
+        Agenda tu cita médica<br>
+        de forma rápida y segura.
+      </div>
+    </div>
+    <div class="corner-fold"></div>
+  </div>
+</div>
+
+</body>
+</html>
